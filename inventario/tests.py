@@ -36,7 +36,7 @@ class ProductoAPISecurityTests(APITestCase):
         self.client.force_authenticate(user=self.user1)
         data = {"nombre": "", "categoria": "", "cantidad": -1, "precio": "-50.00"}
         response = self.client.post(self.url_lista, data, format="json")
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertEqual(Producto.objects.count(), 1)
 
     def test_3_rechazo_sin_autenticacion(self):

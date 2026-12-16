@@ -1,0 +1,45 @@
+{% extends "inventario/base.html" %}
+{% block title %}Listado de Productos{% endblock %}
+{% block content %}
+  <div class="header-actions">
+    <h2>Productos Registrados</h2>
+    <a href="{% url 'crear' %}" class="btn btn-primary">+ Nuevo Producto</a>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Propietario</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in productos %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.categoria }}</td>
+        <td>{{ p.cantidad }}</td>
+        <td>${{ p.precio }}</td>
+        <td><span class="badge">{{ p.propietario.username }}</span></td>
+        <td>
+          {% if p.propietario == user %}
+            <a href="{% url 'editar' p.id %}" class="btn btn-secondary">Editar</a>
+            <a href="{% url 'eliminar' p.id %}" class="btn btn-danger">Eliminar</a>
+          {% else %}
+            <span class="text-muted">Solo lectura</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7" class="text-center text-muted">No hay productos registrados.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,35 @@
+name: CD - Despliegue en Render
+
+on:
+  workflow_run:
+    workflows: ["CI - Pruebas y Verificacion"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Disparar Deploy Hook en Render
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+
+      - name: Verificar /healthz/ y SHA publicado
+        run: |
+          EXPECTED_SHA="${{ github.event.workflow_run.head_sha }}"
+          echo "Esperando despliegue del commit: $EXPECTED_SHA"
+          for i in $(seq 1 18); do
+            sleep 10
+            RESPONSE=$(curl -s "${{ vars.RENDER_PUBLIC_URL }}/healthz/" || true)
+            echo "Intento $i: $RESPONSE"
+            if echo "$RESPONSE" | grep -q "$EXPECTED_SHA"; then
+              echo "Despliegue verificado correctamente."
+              exit 0
+            fi
+          done
+          echo "Tiempo agotado esperando el SHA $EXPECTED_SHA en /healthz/"
+          exit 1

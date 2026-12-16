@@ -1,0 +1,10 @@
+{% extends "inventario/base.html" %}
+{% block title %}Iniciar Sesión{% endblock %}
+{% block content %}
+  <h2 class="mb-md">Acceso al Sistema</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Ingresar</button>
+  </form>
+{% endblock %}

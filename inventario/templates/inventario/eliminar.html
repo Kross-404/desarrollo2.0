@@ -1,0 +1,11 @@
+{% extends "inventario/base.html" %}
+{% block title %}Eliminar Producto{% endblock %}
+{% block content %}
+  <h2 class="mb-md">Confirmar Eliminación</h2>
+  <p class="mb-lg">¿Seguro que deseas eliminar <strong>{{ producto.nombre }}</strong>?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a href="{% url 'listar' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}

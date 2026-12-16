@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cliente API Local</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 840px; margin: 2rem auto; padding: 0 1rem; background: #f8fafc; color: #0f172a; }
+    .box { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; }
+    input, button { padding: 0.55rem 0.75rem; margin: 0.25rem 0.2rem; border-radius: 5px; }
+    input { border: 1px solid #cbd5e1; }
+    button { cursor: pointer; background: #2563eb; color: #fff; border: none; font-weight: 600; }
+    button.danger { background: #dc2626; }
+    button.gray { background: #475569; }
+    pre { background: #0f172a; color: #38bdf8; padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h2>Cliente Web Local</h2>
+
+  <div class="box">
+    <h3>1. Autenticación</h3>
+    <input id="username" placeholder="Usuario (ej. usuario1)">
+    <input id="password" type="password" placeholder="Contraseña">
+    <button id="btn-login">POST /api/token/</button>
+    <button id="btn-logout" class="gray">Modo Anónimo</button>
+    <p id="estado-auth">Estado: <strong>Anónimo</strong></p>
+  </div>
+
+  <div class="box">
+    <h3>2. Consulta, Creación y Validación</h3>
+    <button id="btn-listar">GET /api/productos/</button>
+    <hr>
+    <input id="nombre" placeholder="Nombre">
+    <input id="categoria" placeholder="Categoría">
+    <input id="cantidad" type="number" placeholder="Cantidad">
+    <input id="precio" type="number" step="0.01" placeholder="Precio">
+    <button id="btn-crear">POST /api/productos/</button>
+    <button id="btn-invalido" class="danger">Enviar Entrada Inválida (400)</button>
+  </div>
+
+  <div class="box">
+    <h3>3. Acceso Indebido por ID</h3>
+    <input id="id-objetivo" type="number" placeholder="ID registro de otro usuario">
+    <button id="btn-editar" class="gray">PATCH /api/productos/{id}/</button>
+    <button id="btn-eliminar" class="danger">DELETE /api/productos/{id}/</button>
+  </div>
+
+  <div class="box">
+    <h3>Respuesta HTTP</h3>
+    <pre id="salida">Esperando petición...</pre>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

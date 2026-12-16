@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Inventario Seguro{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'inventario/estilos.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <h1>Inventario Seguro</h1>
+    <div>
+      {% if user.is_authenticated %}
+        <span class="badge">{{ user.username }}</span>
+        <form action="{% url 'logout' %}" method="post" class="inline-form">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-secondary">Cerrar sesión</button>
+        </form>
+      {% endif %}
+    </div>
+  </nav>
+  <main class="container">
+    <div class="card">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</body>
+</html>
